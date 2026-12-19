@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f6f0">
+<title>Colorbet Studio — a color alphabet for speech</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="wordmark" href="./"><span class="mark"><i></i><i></i><i></i><i></i></span> colorbet<span class="wordmark-light"> studio</span></a>
+  <a href="#method" class="nav-link">The method <span>↗</span></a>
+</header>
+<main>
+  <section class="hero">
+    <div class="eyebrow"><span class="mini-dot"></span> PHONETICS IN COLOR</div>
+    <h1>What does a<br>word <em>look like?</em></h1>
+    <p>Translate speech into color. Explore how the sounds of a word or phrase form a visual composition, inspired by Vitaly Vetash's Colorbet.</p>
+  </section>
+  <div class="workspace">
+    <section class="input-panel">
+      <div class="panel-heading"><h2>Compose</h2><span id="engine" class="engine">Checking engine…</span></div>
+      <div class="tabs" role="group" aria-label="Input mode">
+        <button class="tab active" id="text-tab" aria-pressed="true">Text</button><button class="tab" id="ipa-tab" aria-pressed="false">IPA</button>
+      </div>
+      <label class="field-label" for="language">Language / accent</label>
+      <select id="language">
+        <option value="en-us">English · American</option><option value="en-gb">English · British</option>
+        <option value="fr-fr">French</option><option value="ru">Russian</option><option value="de">German</option><option value="es">Spanish</option><option value="it">Italian</option><option value="pt-br">Portuguese · Brazil</option><option value="ja">Japanese</option><option value="cmn">Mandarin Chinese</option><option value="nl">Dutch</option><option value="uk">Ukrainian</option><option value="pl">Polish</option>
+      </select>
+      <label class="field-label" for="phrase" id="input-label">Your phrase</label>
+      <textarea id="phrase" maxlength="600" spellcheck="false">hello, world</textarea>
+      <div class="under-input"><span id="count">12 / 600</span><button id="clear" class="text-button">Clear</button></div>
+      <button id="convert" class="primary">Visualize phrase <span aria-hidden="true">→</span></button>
+      <div id="error" role="alert" hidden></div>
+      <div class="examples"><div class="field-label">Try an example</div><div class="example-list">
+        <button data-example="hello">hello, world</button><button data-example="bonjour">bonjour le monde</button><button data-example="russian">здравствуй, мир</button><button data-example="japanese">こんにちは</button><button data-example="poem">autumn leaves</button>
+      </div></div>
+      <div class="options">
+        <label class="switch-row"><span><strong>Weighted widths</strong><small>Stress, vowels & word position</small></span><input type="checkbox" id="weighted" checked><span class="switch"></span></label>
+        <label class="switch-row"><span><strong>Sound textures</strong><small>Subtle surface differences</small></span><input type="checkbox" id="texture"><span class="switch"></span></label>
+      </div>
+    </section>
+    <section class="output-panel" aria-labelledby="visual-title">
+      <div class="panel-heading"><h2 id="visual-title">Sound portrait</h2><span class="caption" id="source">Curated example</span></div>
+      <div class="portrait">
+        <div class="portrait-top"><span id="original">hello, world</span><span id="visual-count">2 words</span></div>
+        <div id="bands" class="bands" aria-label="Color visualization"></div>
+        <div id="phoneme-labels" class="phoneme-labels"></div>
+        <div class="portrait-bottom"><span>COLORBET / PHONETIC COMPOSITION</span><span id="palette-count">—</span></div>
+      </div>
+      <div class="transcription"><div><span class="field-label">IPA transcription</span><div id="transcription">/həˈloʊ wɝld/</div></div><button class="secondary" id="copy">Copy IPA</button></div>
+      <div class="detail" id="detail" aria-live="polite"><span class="sample-swatch"></span><span>Hover over or select a color to inspect its sound.</span></div>
+      <div class="output-bottom"><div class="legend"><span><i class="vowel-dot"></i> Vowels</span><span><i class="consonant-dot"></i> Consonants</span></div><button class="secondary export" id="export">↓ Save PNG</button></div>
+    </section>
+  </div>
+  <section id="method" class="method">
+    <div><div class="eyebrow">THE COLOR ALPHABET</div><h2>Sound has a spectrum.</h2><p>Vetash's 1983 system relates vowel quality and consonant articulation to a color space. These digital colors are an interpretation of his published descriptions; they are not universal, experimentally validated sound–color values.</p><a href="https://www.omniglot.com/conscripts/colorbet.php" target="_blank" rel="noreferrer">Read about the original Colorbet ↗</a></div>
+    <div class="method-right"><div class="vowel-spectrum"><div style="--swatch:#D94237"><b>a</b><span>Open</span></div><div style="--swatch:#285BC1"><b>i</b><span>Front</span></div><div style="--swatch:#228B62"><b>u</b><span>Back</span></div></div><p>Start with the three anchor vowels, then extend their hues to neighboring sounds. The palette accounts for manner and voicing, while optional weighting reflects sound position and stress.</p></div>
+  </section>
+</main>
+<footer>Colorbet Studio <span>·</span> An independent interpretation of Vitaly Vetash's sound–color model.</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
